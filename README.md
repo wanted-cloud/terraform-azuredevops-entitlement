@@ -1,7 +1,7 @@
 <!-- BEGIN_TF_DOCS -->
-# wanted-cloud/terraform-module-template
+# wanted-cloud/terraform-azuredevops-entitlement
 
-This repository represents a template for a Terraform building block module as we think it should be done, so it's for sure opinionated but in our eyes simple and powerful. Feel free to use or contribute.
+Terraform building block for management users or groups entitlements.
 
 ## Table of contents
 
@@ -15,11 +15,15 @@ This repository represents a template for a Terraform building block module as w
 
 ## Requirements
 
-No requirements.
+The following requirements are needed by this module:
+
+- <a name="requirement_azuredevops"></a> [azuredevops](#requirement\_azuredevops) (>= 1.11.0)
 
 ## Providers
 
-No providers.
+The following providers are used by this module:
+
+- <a name="provider_azuredevops"></a> [azuredevops](#provider\_azuredevops) (>= 1.11.0)
 
 ## Required Inputs
 
@@ -28,6 +32,40 @@ No required inputs.
 ## Optional Inputs
 
 The following input variables are optional (have default values):
+
+### <a name="input_account_license_type"></a> [account\_license\_type](#input\_account\_license\_type)
+
+Description: The type of license to assign to the user or group. Possible values are 'express', 'stakeholder', 'basic', 'advanced', 'visualstudioenterprise'.
+
+Type: `string`
+
+Default: `"basic"`
+
+### <a name="input_identity"></a> [identity](#input\_identity)
+
+Description: The user, service principal, or group to assign the entitlement to.
+
+Type:
+
+```hcl
+object({
+    type           = optional(string, "group")
+    display_name   = optional(string, "")
+    principal_name = optional(string, "")
+    origin_id      = optional(string, "")
+    origin         = optional(string, "aad")
+  })
+```
+
+Default: `{}`
+
+### <a name="input_licensing_source"></a> [licensing\_source](#input\_licensing\_source)
+
+Description: The source of the licensing (e.g. Account. MSDN etc.).
+
+Type: `string`
+
+Default: `"auto"`
 
 ### <a name="input_metadata"></a> [metadata](#input\_metadata)
 
@@ -57,11 +95,19 @@ Default: `{}`
 
 ## Outputs
 
-No outputs.
+The following outputs are exported:
+
+### <a name="output_entitlement"></a> [entitlement](#output\_entitlement)
+
+Description: The entitlement resource created by the module, which can be a user, group, or service principal.
 
 ## Resources
 
-No resources.
+The following resources are used by this module:
+
+- [azuredevops_group_entitlement.this](https://registry.terraform.io/providers/microsoft/azuredevops/latest/docs/resources/group_entitlement) (resource)
+- [azuredevops_service_principal_entitlement.this](https://registry.terraform.io/providers/microsoft/azuredevops/latest/docs/resources/service_principal_entitlement) (resource)
+- [azuredevops_user_entitlement.this](https://registry.terraform.io/providers/microsoft/azuredevops/latest/docs/resources/user_entitlement) (resource)
 
 ## Usage
 
