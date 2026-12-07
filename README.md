@@ -17,13 +17,13 @@ Terraform building block for management users or groups entitlements.
 
 The following requirements are needed by this module:
 
-- <a name="requirement_azuredevops"></a> [azuredevops](#requirement\_azuredevops) (>= 1.11.0)
+- <a name="requirement_azuredevops"></a> [azuredevops](#requirement\_azuredevops) (1.16.0)
 
 ## Providers
 
 The following providers are used by this module:
 
-- <a name="provider_azuredevops"></a> [azuredevops](#provider\_azuredevops) (>= 1.11.0)
+- <a name="provider_azuredevops"></a> [azuredevops](#provider\_azuredevops) (1.16.0)
 
 ## Required Inputs
 
@@ -105,9 +105,9 @@ Description: The entitlement resource created by the module, which can be a user
 
 The following resources are used by this module:
 
-- [azuredevops_group_entitlement.this](https://registry.terraform.io/providers/microsoft/azuredevops/latest/docs/resources/group_entitlement) (resource)
-- [azuredevops_service_principal_entitlement.this](https://registry.terraform.io/providers/microsoft/azuredevops/latest/docs/resources/service_principal_entitlement) (resource)
-- [azuredevops_user_entitlement.this](https://registry.terraform.io/providers/microsoft/azuredevops/latest/docs/resources/user_entitlement) (resource)
+- [azuredevops_group_entitlement.this](https://registry.terraform.io/providers/microsoft/azuredevops/1.16.0/docs/resources/group_entitlement) (resource)
+- [azuredevops_service_principal_entitlement.this](https://registry.terraform.io/providers/microsoft/azuredevops/1.16.0/docs/resources/service_principal_entitlement) (resource)
+- [azuredevops_user_entitlement.this](https://registry.terraform.io/providers/microsoft/azuredevops/1.16.0/docs/resources/user_entitlement) (resource)
 
 ## Usage
 
